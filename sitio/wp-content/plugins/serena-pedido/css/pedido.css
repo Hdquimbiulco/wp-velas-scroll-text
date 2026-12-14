@@ -1,0 +1,190 @@
+/* Pedido por WhatsApp. Los colores salen de la paleta del tema (terracota o rosado). */
+
+.serena-pedido-agregar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+.serena-pedido-agregar--ficha {
+	justify-content: flex-start;
+	margin: 1.25rem 0;
+}
+.serena-pedido-cantidad {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9rem;
+}
+.serena-pedido-cantidad input {
+	width: 4.5rem;
+	padding: 0.55rem;
+	border: 1px solid var(--wp--preset--color--accent-2);
+	border-radius: 6px;
+	font: inherit;
+}
+.wp-block-woocommerce-product-template .serena-pedido-agregar .wp-element-button,
+ul.products .serena-pedido-agregar .wp-element-button {
+	font-size: 0.85rem;
+}
+
+/* Enlace de la cabecera */
+.serena-pedido-enlace {
+	position: relative;
+	display: inline-flex;
+	color: var(--wp--preset--color--contrast);
+}
+.serena-pedido-contador {
+	position: absolute;
+	top: -0.45rem;
+	right: -0.6rem;
+	min-width: 1.15rem;
+	padding: 0 0.3rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font-size: 0.7rem;
+	line-height: 1.15rem;
+	text-align: center;
+}
+.serena-pedido-contador[hidden] {
+	display: none;
+}
+
+/* Aviso al agregar */
+.serena-pedido-aviso {
+	position: fixed;
+	left: 50%;
+	bottom: 1.25rem;
+	z-index: 100;
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	max-width: calc(100% - 2rem);
+	padding: 0.8rem 1.1rem;
+	border-radius: 8px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 0.9rem;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 1rem);
+	transition: opacity 0.2s, transform 0.2s;
+}
+.serena-pedido-aviso--visible {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translate(-50%, 0);
+}
+.serena-pedido-aviso a {
+	color: var(--wp--preset--color--accent-2);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* Página del carrito */
+.serena-pedido [hidden] {
+	display: none;
+}
+.serena-pedido-tabla {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 2.5rem;
+}
+.serena-pedido-tabla th,
+.serena-pedido-tabla td {
+	padding: 0.85rem 0.5rem;
+	border-bottom: 1px solid var(--wp--preset--color--accent-2);
+	text-align: left;
+	vertical-align: middle;
+}
+.serena-pedido-tabla small {
+	color: var(--wp--preset--color--accent-4);
+}
+.serena-pedido-tabla tfoot th,
+.serena-pedido-tabla tfoot td {
+	border-bottom: 0;
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+.serena-pedido-paso {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.serena-pedido-paso button,
+.serena-pedido-quitar {
+	width: 2rem;
+	height: 2rem;
+	border: 1px solid var(--wp--preset--color--accent-2);
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: 1rem;
+	cursor: pointer;
+}
+.serena-pedido-datos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1rem 1.5rem;
+	padding: 1.75rem;
+	border-radius: 12px;
+	background: var(--wp--preset--color--base-2);
+}
+.serena-pedido-datos h2 {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 1.4rem;
+}
+.serena-pedido-datos label {
+	display: grid;
+	gap: 0.35rem;
+	font-size: 0.9rem;
+}
+.serena-pedido-datos input,
+.serena-pedido-datos textarea {
+	padding: 0.65rem;
+	border: 1px solid var(--wp--preset--color--accent-2);
+	border-radius: 6px;
+	background: var(--wp--preset--color--base);
+	font: inherit;
+}
+.serena-pedido-ancho {
+	grid-column: 1 / -1;
+}
+.serena-pedido-nota {
+	margin: 0;
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--accent-4);
+}
+.serena-pedido-acciones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+}
+.serena-pedido-vaciar {
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--accent-4);
+	text-decoration: underline;
+	cursor: pointer;
+	font: inherit;
+}
+
+@media (max-width: 600px) {
+	.serena-pedido-tabla thead {
+		display: none;
+	}
+	.serena-pedido-tabla th,
+	.serena-pedido-tabla td {
+		padding: 0.7rem 0.25rem;
+		font-size: 0.9rem;
+	}
+	.serena-pedido-datos {
+		padding: 1.25rem;
+	}
+}

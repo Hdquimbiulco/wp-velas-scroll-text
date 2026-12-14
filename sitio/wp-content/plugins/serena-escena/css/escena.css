@@ -1,0 +1,211 @@
+/* =============================================================================
+   Escena de la portada y videos a la vista (plugin Serena Escena).
+   Usa los colores del tema (variables --wp--preset--color--*).
+   ========================================================================== */
+
+/* El marco alignfull contiene el pin-spacer de GSAP: si la sección fijada fuera hija
+   directa del contenido, el diseño «constrained» de WordPress la dejaría angosta
+   (píldora 26-12-10-01). */
+.serena-escena-marco {
+	margin-block: 0 !important;
+}
+
+.serena-escena {
+	position: relative;
+	height: 100vh;
+	height: 100svh;
+	display: grid;
+	/* Texto y video juntos y centrados en la pantalla */
+	grid-template-columns: minmax(0, 560px) auto;
+	justify-content: center;
+	align-items: center;
+	gap: clamp(32px, 6vw, 96px);
+	padding: clamp(20px, 4vh, 48px) clamp(24px, 6vw, 96px);
+	box-sizing: border-box;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 80% 30%, var(--wp--preset--color--accent-2) 0%, transparent 55%),
+		linear-gradient(160deg, var(--wp--preset--color--base) 0%, var(--wp--preset--color--base-2) 100%);
+}
+
+/* Video vertical (9:16) a la derecha, con el alto disponible de la pantalla */
+.serena-escena-lienzo {
+	grid-column: 2;
+	grid-row: 1;
+	height: calc(100svh - 2 * clamp(20px, 4vh, 48px));
+	aspect-ratio: 9 / 16;
+	border-radius: 28px;
+	overflow: hidden;
+	background: center / cover no-repeat var(--wp--preset--color--base-2);
+	box-shadow: 0 24px 60px rgb(59 47 42 / 22%);
+}
+.serena-escena-lienzo canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* Los textos se superponen en la misma celda; la timeline muestra uno a la vez */
+.serena-escena-textos {
+	grid-column: 1;
+	grid-row: 1;
+	display: grid;
+	max-width: 560px;
+}
+.serena-escena-texto {
+	grid-area: 1 / 1;
+	align-self: center;
+}
+.serena-escena-texto h1,
+.serena-escena-texto h2 {
+	margin: .4rem 0 1rem;
+	font-size: clamp(2rem, 4vw, 3.4rem);
+	line-height: 1.1;
+}
+.serena-escena-texto p {
+	font-size: 1.1rem;
+}
+.serena-escena-texto .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin-top: 1.5rem;
+}
+
+.serena-escena-pista {
+	position: absolute;
+	left: 50%;
+	bottom: 14px;
+	transform: translateX(-50%);
+	margin: 0;
+	font-size: .75rem;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent-4);
+}
+.serena-escena-pista::after {
+	content: "";
+	display: block;
+	width: 1px;
+	height: 26px;
+	margin: 6px auto 0;
+	background: var(--wp--preset--color--accent-1);
+}
+
+/* Celular: el video llena la pantalla y el texto va en una tarjeta abajo */
+@media (max-width: 781px) {
+	.serena-escena {
+		display: block;
+		padding: 0;
+	}
+	.serena-escena-lienzo {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		aspect-ratio: auto;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.serena-escena-textos {
+		position: absolute;
+		left: 16px;
+		right: 16px;
+		bottom: 56px;
+		max-width: none;
+	}
+	.serena-escena-texto {
+		align-self: end;
+		padding: 18px 20px;
+		border-radius: 20px;
+		background: rgb(251 247 241 / 90%);
+	}
+	.serena-escena-texto h1,
+	.serena-escena-texto h2 {
+		font-size: 1.7rem;
+		margin-bottom: .5rem;
+	}
+	.serena-escena-texto p {
+		font-size: 1rem;
+		margin: .4rem 0;
+	}
+	.serena-escena-texto .wp-block-buttons {
+		margin-top: .75rem;
+	}
+	.serena-escena-pista {
+		bottom: 8px;
+		color: var(--wp--preset--color--base);
+	}
+	.serena-escena-pista::after {
+		height: 14px;
+		background: var(--wp--preset--color--base);
+	}
+}
+
+/* «Reducir movimiento»: sin fijar la escena; primer fotograma y textos en orden */
+.serena-escena--quieta {
+	height: auto;
+}
+.serena-escena--quieta .serena-escena-texto {
+	grid-area: auto;
+	margin-bottom: 2rem;
+}
+.serena-escena--quieta .serena-escena-pista {
+	display: none;
+}
+@media (max-width: 781px) {
+	.serena-escena--quieta .serena-escena-lienzo {
+		position: relative;
+		height: 70svh;
+	}
+	.serena-escena--quieta .serena-escena-textos {
+		position: static;
+		padding: 16px;
+	}
+}
+
+/* Videos a la vista: tamaño de celular y aviso cuando el navegador no los deja arrancar */
+.serena-a-la-vista {
+	position: relative;
+	max-width: 360px;
+	margin-inline: auto;
+}
+.serena-a-la-vista video {
+	width: 100%;
+	aspect-ratio: 9 / 16;
+	object-fit: cover;
+	border-radius: 18px;
+	background: var(--wp--preset--color--base-2);
+}
+.serena-video-aviso {
+	position: absolute;
+	left: 50%;
+	bottom: 18%;
+	transform: translateX(-50%);
+	text-align: center;
+	width: 85%;
+}
+.serena-video-aviso button {
+	border: 0;
+	border-radius: 999px;
+	padding: .7rem 1.4rem;
+	background: rgb(59 47 42 / 85%);
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+.serena-video-aviso p {
+	margin: .5rem 0 0;
+	padding: .4rem .6rem;
+	border-radius: 8px;
+	background: rgb(59 47 42 / 85%);
+	color: #fff;
+	font-size: .8rem;
+}
+
+/* Botón de contorno de la escena: el HTML de la escena no es un bloque, así que WordPress no
+   carga el estilo «contorno» del botón; se repite aquí. */
+.serena-escena .is-style-outline .wp-element-button {
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	border: 1px solid currentColor;
+}

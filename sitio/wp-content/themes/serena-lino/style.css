@@ -1,0 +1,216 @@
+/*
+Theme Name: Serena Lino
+Template: twentytwentyfive
+Description: Variante A del sitio de velas Serena Criss: crema, arena y terracota, tipografía Literata y Manrope.
+Version: 0.2.0
+Text Domain: serena-lino
+*/
+
+/* Tarjetas de la página de inicio */
+.serena-tarjeta {
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.serena-tarjeta:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 28px rgb(59 47 42 / 12%);
+}
+
+/* Número de cada paso del proceso */
+.serena-paso-numero {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--literata);
+	font-weight: 600;
+}
+
+/* Línea de tiempo de la historia */
+.serena-linea > .wp-block-group {
+	border-left: 2px solid var(--wp--preset--color--accent-2);
+	padding-left: var(--wp--preset--spacing--40);
+	position: relative;
+}
+.serena-linea > .wp-block-group::before {
+	content: "";
+	position: absolute;
+	left: -7px;
+	top: .55em;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-1);
+}
+
+/* Videos verticales */
+.serena-videos video {
+	aspect-ratio: 9 / 16;
+	object-fit: cover;
+	border-radius: 14px;
+	width: 100%;
+	background: var(--wp--preset--color--base-2);
+}
+
+/* Imágenes con esquinas suaves */
+.serena-redondeada img {
+	border-radius: 18px;
+}
+
+/* Productos de WooCommerce dentro de páginas */
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-family: var(--wp--preset--font-family--literata);
+	font-size: 1.05rem;
+}
+.woocommerce ul.products li.product img {
+	border-radius: 14px;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+/* Video destacado de la portada: tamaño de celular, centrado */
+.serena-video-corto {
+	max-width: 340px;
+	margin-inline: auto;
+}
+
+/* Antetítulo de la portada */
+.serena-antetitulo {
+	letter-spacing: .14em;
+	font-size: .8rem;
+	font-weight: 600;
+}
+
+/* Hero de la portada: la imagen no supera la altura de la pantalla */
+.serena-redondeada img[style*="aspect-ratio:4/5"] {
+	max-height: 75vh;
+	width: auto;
+	margin-inline: auto;
+}
+
+/* Video en pantalla completa: se ve entero, sin el recorte vertical de la vista normal */
+.serena-videos video:fullscreen {
+	object-fit: contain;
+	aspect-ratio: auto;
+	border-radius: 0;
+	background: #000;
+}
+.serena-videos video:-webkit-full-screen {
+	object-fit: contain;
+	aspect-ratio: auto;
+	border-radius: 0;
+	background: #000;
+}
+
+/* Logo redondo de la cabecera */
+.serena-logo img {
+	border-radius: 50%;
+	box-shadow: 0 2px 10px rgb(184 107 75 / 18%);
+}
+
+/* Secciones adornadas: ramitas de rosas en dos esquinas */
+.serena-adornada {
+	position: relative;
+	overflow: hidden;
+	padding-top: max(var(--wp--preset--spacing--60), 120px) !important;
+	padding-bottom: max(var(--wp--preset--spacing--60), 120px) !important;
+}
+.serena-adornada::before,
+.serena-adornada::after {
+	content: "";
+	position: absolute;
+	width: 100px;
+	height: 100px;
+	background: url("assets/adornos/rosa.svg") center / contain no-repeat;
+	pointer-events: none;
+	opacity: .9;
+}
+.serena-adornada::before {
+	top: 8px;
+	left: 8px;
+	transform: scaleY(-1);
+}
+.serena-adornada::after {
+	right: 8px;
+	bottom: 8px;
+	transform: scaleX(-1);
+}
+
+/* Tarjetas con una velita encima del título */
+.serena-tarjeta-vela {
+	border: 1px solid var(--wp--preset--color--accent-2);
+	text-align: center;
+}
+.serena-tarjeta-vela::before {
+	content: "";
+	display: block;
+	width: 38px;
+	height: 50px;
+	margin: 0 auto .75rem;
+	background: url("assets/adornos/vela.svg") center / contain no-repeat;
+}
+.serena-tarjeta-vela .wp-block-heading {
+	text-align: center;
+}
+
+/* Encabezado de las páginas: migas, título con divisor de vela y franja de velitas */
+.serena-encabezado {
+	position: relative;
+	text-align: center;
+	background: linear-gradient(180deg, var(--wp--preset--color--base) 0%, var(--wp--preset--color--base-2) 100%);
+	padding-bottom: calc(var(--wp--preset--spacing--50) + 32px) !important;
+}
+.serena-encabezado::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 32px;
+	border-top: 1px solid var(--wp--preset--color--accent-2);
+	background: url("assets/adornos/franja.svg") center / 60px 30px repeat-x, var(--wp--preset--color--base);
+}
+.serena-encabezado h1::after {
+	content: "";
+	display: block;
+	width: 160px;
+	height: 28px;
+	margin: .75rem auto 0;
+	background: url("assets/adornos/divisor.svg") center / contain no-repeat;
+}
+.serena-encabezado .woocommerce-breadcrumb,
+.serena-encabezado .wc-block-breadcrumbs {
+	text-transform: uppercase;
+	letter-spacing: .14em;
+	font-size: .72rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--accent-4);
+	text-align: center;
+	justify-content: center;
+}
+.serena-encabezado .woocommerce-breadcrumb a {
+	color: var(--wp--preset--color--accent-4);
+	text-decoration: none;
+}
+
+@media (max-width: 781px) {
+	.serena-adornada::before,
+	.serena-adornada::after {
+		width: 64px;
+		height: 64px;
+	}
+	.serena-adornada {
+		padding-top: 84px !important;
+		padding-bottom: 84px !important;
+	}
+}
+
+/* Celular: con el logo, el lema de la cabecera no entra; se oculta */
+@media (max-width: 600px) {
+	header .wp-block-site-tagline {
+		display: none;
+	}
+}
